@@ -26,7 +26,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0;min-height:cal
 #stage{position:relative;padding:16px max(16px,2vw);display:flex;flex-direction:column;gap:10px}
 .modes{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .modes span{color:var(--soft);font-size:14px}
-#wrap{position:relative;flex:1;min-height:420px;border-radius:14px;overflow:hidden;background:#082129;border:2px solid var(--line);touch-action:none;cursor:crosshair}
+#wrap{position:relative;flex:none;height:max(420px,calc(100vh - 230px));border-radius:14px;overflow:hidden;background:#082129;border:2px solid var(--line);touch-action:none;cursor:crosshair}
 #map{position:absolute;left:0;top:0;transform-origin:0 0}
 #map img{display:block;max-width:none;user-select:none;-webkit-user-drag:none}
 #grid{display:block}
@@ -73,10 +73,10 @@ dialog label{font-size:14px;color:var(--soft);display:flex;flex-direction:column
 <header>
   <div>
     <h1>GTA 6 car &amp; loot pins</h1>
-    <p>Load your map screenshot, then tap to drop a pin</p>
+    <p>Leonida map loaded. Tap to drop your own pins</p>
   </div>
   <div class="tools">
-    <label class="btn" for="file">Load map image<input id="file" type="file" accept="image/*" hidden></label>
+    <label class="btn" for="file">Use a different map image<input id="file" type="file" accept="image/*" hidden></label>
     <button id="backup" type="button">Backup / restore</button>
   </div>
 </header>
@@ -90,8 +90,8 @@ dialog label{font-size:14px;color:var(--soft);display:flex;flex-direction:column
       <span id="hint">Drag to move, scroll or use + and − to zoom.</span>
     </div>
     <div id="wrap">
-      <div id="map"><img id="img" alt="Your GTA 6 map screenshot" hidden><svg id="grid" width="1600" height="1600" aria-hidden="true"></svg><div id="pins"></div></div>
-      <div id="empty"><div><b>Add your map first</b>Take a screenshot of the in-game map (or save one from a map site) and press <strong>Load map image</strong>. Until then you can still test pins on this grid.</div></div>
+      <div id="map"><img id="img" alt="Map of Leonida" hidden><svg id="grid" width="1600" height="1600" aria-hidden="true"></svg><div id="pins"></div></div>
+      <div id="empty"><div><b>Add your map first</b>Take a screenshot of the in-game map (or save one from a map site) and press <strong>Use a different map image</strong>. Until then you can still test pins on this grid.</div></div>
       <div id="zoom"><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zout" type="button" aria-label="Zoom out">−</button><button id="zfit" type="button" aria-label="Fit map">⤢</button></div>
     </div>
   </section>
@@ -106,7 +106,7 @@ dialog label{font-size:14px;color:var(--soft);display:flex;flex-direction:column
       <button type="button" data-f="todo">Not placed</button>
     </div>
     <ul id="list"></ul>
-    <p class="note">The free car spots are from fan guides and are not confirmed. Check them in-game or on a full guide such as <a href="https://timesaver.gg/tools/gta-6/cars/free">Timesaver's free car list</a>, <a href="https://alcasthq.com/gta-6-free-cars/">AlcastHQ</a> or <a href="https://www.dexerto.com/wikis/gta-6/standout-vehicle-locations/">Dexerto's vehicle map</a>, then press <strong>Place</strong> and tap the spot on your map. Tip from the guides: scan a car with WAiNK first to see if it has a tracker.</p>
+    <p class="note">Pins already placed (Dominator, Moses' Sultan, Jason's Ganado) are approximate: they sit on the town named in the guides. Move them if you find the exact spot. The free car spots are from fan guides and are not confirmed. Check them in-game or on a full guide such as <a href="https://timesaver.gg/tools/gta-6/cars/free">Timesaver's free car list</a>, <a href="https://alcasthq.com/gta-6-free-cars/">AlcastHQ</a> or <a href="https://www.dexerto.com/wikis/gta-6/standout-vehicle-locations/">Dexerto's vehicle map</a>, then press <strong>Place on map</strong> and tap the spot on your map. Tip from the guides: scan a car with WAiNK first to see if it has a tracker.</p>
   </aside>
 </main>
 
@@ -141,13 +141,13 @@ dialog label{font-size:14px;color:var(--soft);display:flex;flex-direction:column
 
 <script>
 {
-const KEY='gta6pins.v1', IMGKEY='gta6pins.img';
+const KEY='gta6pins.v2', IMGKEY='gta6pins.img';
 const seed=[
  {id:'s1',type:'car',name:'Thrax (Andrew Node)',note:'Called the best free car and the fastest in the game, with no tracker. Found at the docks; if it is not there, do Randy\'s Coquette D10 job at the same docks first. Sells for $30,000, registering costs $29,900.'},
  {id:'s2',type:'car',name:'Growler (Vanessa)',note:'The only free car that also gives you a free garage.'},
- {id:'s3',type:'car',name:'Vapid Firebug Dominator',note:'Red muscle car with nitrous, no tracker. Outside La Cascara Motel, Port Gellhorn. Locked and alarmed: clear the motel, break in and hotwire.'},
- {id:'s4',type:'car',name:'Moses\' custom Sultan',note:'Finish all six of Moses\' car jobs in Chapter 2, then open the small garage next to his shop in Port Gellhorn.'},
- {id:'s5',type:'car',name:'Jason\'s \'70 Vapid Ganado',note:'Early free car in Key Lento, Chapter 1.'},
+ {id:'s3',x:0.301,y:0.378,type:'car',name:'Vapid Firebug Dominator',note:'Red muscle car with nitrous, no tracker. Outside La Cascara Motel, Port Gellhorn. Locked and alarmed: clear the motel, break in and hotwire.'},
+ {id:'s4',x:0.322,y:0.352,type:'car',name:'Moses\' custom Sultan',note:'Finish all six of Moses\' car jobs in Chapter 2, then open the small garage next to his shop in Port Gellhorn.'},
+ {id:'s5',x:0.568,y:0.832,type:'car',name:'Jason\'s \'70 Vapid Ganado',note:'Early free car in Key Lento, Chapter 1.'},
  {id:'s6',type:'loot',name:'Shop robbery spots',note:'Guides suggest a motorbike to get into narrow shops quickly. Pin the shops you find.'}
 ];
 let pins=[], mode='view', filter='all', sel=null, placing=null, editing=null, pendingXY=null;
@@ -157,8 +157,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const wrap=$('wrap'), map=$('map'), img=$('img'), grid=$('grid');
 
 function load(){
-  try{const d=JSON.parse(localStorage.getItem(KEY)||'null');pins=Array.isArray(d)?d:seed.map(p=>({...p,x:null,y:null,done:false}))}catch(e){pins=seed.map(p=>({...p,x:null,y:null,done:false}))}
-  try{const src=localStorage.getItem(IMGKEY);if(src)setImage(src,false)}catch(e){}
+  try{const d=JSON.parse(localStorage.getItem(KEY)||'null');pins=Array.isArray(d)?d:seed.map(p=>({x:null,y:null,...p,done:false}))}catch(e){pins=seed.map(p=>({x:null,y:null,...p,done:false}))}
+  try{const src=localStorage.getItem(IMGKEY);if(src){setImage(src,false);return}}catch(e){}
+  setImage('map.jpg',false)
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(pins))}catch(e){}}
 
@@ -172,7 +173,7 @@ function drawGrid(){
 function setImage(src,store){
   img.onload=()=>{W=img.naturalWidth;H=img.naturalHeight;img.hidden=false;grid.style.display='none';$('empty').style.display='none';fit();render()};
   img.src=src;
-  if(store){try{localStorage.setItem(IMGKEY,src)}catch(e){$('hint').textContent='Map loaded, but it is too big to remember. Load it again next visit.'}}
+  if(store){try{localStorage.setItem(IMGKEY,src)}catch(e){$('hint').textContent='Map loaded, but it is too big to remember.'}}
 }
 function apply(){map.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.s})`;document.querySelectorAll('.pin').forEach(p=>p.style.transform=`rotate(-45deg) scale(${1/Math.max(view.s,.35)*.6+.4})`)}
 function fit(){const r=wrap.getBoundingClientRect();view.s=Math.min(r.width/W,r.height/H);view.x=(r.width-W*view.s)/2;view.y=(r.height-H*view.s)/2;apply()}
